@@ -2,8 +2,8 @@
 
 ## Read before you build
 
-1. Read `CONTEXT.md` (the words this product uses), `docs/single-sources.md` (what exists once), `docs/adr/` (decisions; `docs/adr/OPEN.md` lists what is not decided) and the saved flows in `.flowchad/flows/`.
-2. Extend, never duplicate. If a concept in `docs/single-sources.md` already has a module, call it or change it there. A second implementation is a bug, and `test/agent-memory/single-sources.test.ts` fails on a new site of any listed concept (the message says what to extend and which list to update).
+1. Read `openwiki/handbook/CONTEXT.md` (the words this product uses), `openwiki/handbook/docs/single-sources.md` (what exists once), `openwiki/handbook/docs/adr/` (decisions; `openwiki/handbook/docs/adr/OPEN.md` lists what is not decided) and the saved flows in `.flowchad/flows/`.
+2. Extend, never duplicate. If a concept in `openwiki/handbook/docs/single-sources.md` already has a module, call it or change it there. A second implementation is a bug, and `test/agent-memory/single-sources.test.ts` fails on a new site of any listed concept (the message says what to extend and which list to update).
 3. A change that contradicts an ADR needs a new ADR that supersedes it, in the same pull request. Do not build on an open decision; ask.
 4. Before designing or changing a screen, map its flow to the value moment (`.flowchad/flows/<id>.map.md`) and shorten it from the value backwards (ADR 0012).
 5. A change to a file on a protected flow (below) needs a new record for that flow in `.flowchad/walks/`, added by the same pull request. CI runs `scripts/check-flows.sh`.
@@ -29,17 +29,21 @@ So a change to the domain page (`web/src/pages/domains/DomainDetailPage.tsx`) ne
 
 ## Repository
 
-Cloudflare Worker (`src/`), dashboard (`web/`), shared packages (`packages/ui`, `packages/db`, `packages/dns-checks`, `packages/report`). Hosted service and self-host run the same code (`MODE`, see `CONTEXT.md`). Architecture: `docs/code-structure.md`. Design system: `DESIGN.md`. Product: `PRODUCT.md`.
+Cloudflare Worker (`src/`), dashboard (`web/`), shared packages (`packages/ui`, `packages/db`, `packages/dns-checks`, `packages/report`). Hosted service and self-host run the same code (`MODE`, see `openwiki/handbook/CONTEXT.md`). Architecture: `openwiki/handbook/docs/code-structure.md`. Design system: `openwiki/handbook/DESIGN.md`. Product: `openwiki/handbook/PRODUCT.md`.
 
 ## Commands
 
 - Tests: `npm test -- --run` (Worker and packages, including `test/agent-memory/`), `npm run test:web`, `npm run test:ui`, `npm run typecheck`; the flow check: `bash scripts/check-flows.sh`.
 - Pull request body: every section of `.github/pull_request_template.md` filled in for the reviewer ("None" with its reason); `node scripts/check-pr-body.mjs` checks it in CI (`.github/workflows/pr-body.yml`), again on every edit of the body.
 - End-to-end: `bash scripts/e2e-devbox.sh` on Linux or a devbox, not on a workstation.
-- Database: schema and migrations in `packages/db` (`packages/db/UPGRADING.md`).
+- Database: schema and migrations in `packages/db` (`openwiki/handbook/packages/db/UPGRADING.md`).
 
 ## Rules
 
 - No secrets, customer names or private URLs in this public repository.
-- Self-hosters upgrade with `git pull && npm install && npm run deploy`: every schema change is a migration, every breaking change a `CHANGELOG.md` entry (`docs/releasing.md`).
-- Helping a person self-host or set up DMARC is a different task: read `docs/coding-agents.md`.
+- Self-hosters upgrade with `git pull && npm install && npm run deploy`: every schema change is a migration, every breaking change a `CHANGELOG.md` entry (`openwiki/handbook/docs/releasing.md`).
+- Helping a person self-host or set up DMARC is a different task: read `openwiki/handbook/docs/coding-agents.md`.
+
+## Public documentation
+
+Start with the [Ready Set Mail wiki](openwiki/index.md). Edit its handbook pages and follow the [maintenance guide](openwiki/handbook/maintenance.md) when documentation changes.

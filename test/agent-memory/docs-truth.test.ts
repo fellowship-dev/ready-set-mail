@@ -7,14 +7,14 @@ import { basename, join } from 'node:path';
 // named in back-quotes in these docs must exist, wherever it points; "`symbol` in `path`" must name a symbol that path contains.
 
 const ROOT = join(__dirname, '../..');
-const ADR = join(ROOT, 'docs/adr');
+const ADR = join(ROOT, 'openwiki/handbook/docs/adr');
 const FLOWS = '.flowchad/flows';
 export const MEMORY_DOCS = [
   'AGENTS.md',
-  'CONTEXT.md',
-  'docs/single-sources.md',
+  'openwiki/handbook/CONTEXT.md',
+  'openwiki/handbook/docs/single-sources.md',
   '.github/pull_request_template.md',
-  ...readdirSync(ADR).filter(f => f.endsWith('.md')).map(f => `docs/adr/${f}`),
+  ...readdirSync(ADR).filter(f => f.endsWith('.md')).map(f => `openwiki/handbook/docs/adr/${f}`),
   ...readdirSync(join(ROOT, FLOWS)).filter(f => f.endsWith('.map.md')).map(f => `${FLOWS}/${f}`),
 ];
 
@@ -58,7 +58,7 @@ export function symbolLike(token: string): boolean {
 
 describe('the matchers', () => {
   it('recognize paths anywhere in the repository, and skip prose, placeholders, routes and addresses', () => {
-    for (const p of ['src/domains/ownership.ts', 'web/src/pages/auth/', 'CONTEXT.md', 'design/SYSTEM.md', 'stripe-client.ts', '.flowchad/walks', 'docs/code-structure-gone.md']) expect(pathLike(p), p).toBe(true);
+    for (const p of ['src/domains/ownership.ts', 'web/src/pages/auth/', 'openwiki/handbook/CONTEXT.md', 'design/SYSTEM.md', 'stripe-client.ts', '.flowchad/walks', 'docs/code-structure-gone.md']) expect(pathLike(p), p).toBe(true);
     for (const p of ['rua@<INTAKE_DOMAIN>', '.flowchad/flows/<id>.map.md', 'POST /api/onboarding/dns-apply', '/api/billing/webhook', 'p=none', 'invoice.paid', 'web/src/pages/auth/*', 'https://example.com/x']) expect(pathLike(p), p).toBe(false);
     expect(pathExists('design/SYSTEM.md')).toBe(false);
     expect(pathExists('stripe-client.ts')).toBe(true);

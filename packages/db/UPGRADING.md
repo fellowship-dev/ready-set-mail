@@ -1,3 +1,5 @@
+<!-- Generated from openwiki/handbook/packages/db/UPGRADING.md. Edit that page and run npm run docs:sync. -->
+
 # Migrations and upgrading
 
 **Short version:** run `npm run migrate` **before** the new Worker serves traffic. `npm run deploy` does this for you.

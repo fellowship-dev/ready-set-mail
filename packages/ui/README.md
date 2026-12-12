@@ -1,3 +1,5 @@
+<!-- Generated from openwiki/handbook/packages/ui/README.md. Edit that page and run npm run docs:sync. -->
+
 # @ready-set-mail/ui
 
 Design system for Ready Set Mail (dashboard and website): tokens, a Tailwind 4 theme and React 19 components.

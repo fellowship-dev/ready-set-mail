@@ -3,6 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "scripts": {
+    "docs:sync": "node scripts/sync-wiki-docs.mjs",
     "setup": "node scripts/setup.mjs",
     "deploy": "npm run build:dashboard && npm run migrate && node scripts/wrangler.mjs deploy",
     "wrangler": "node scripts/wrangler.mjs",

@@ -7,7 +7,7 @@ import { DIRS, ROOT, sources, stripComments } from './single-sources.scan';
 // The behaviour guard (docs/single-sources.md, "SPF flattening: what a module does"): a module outside the engine that resolves the targets of
 // include: / redirect= or builds ip4: / ip6: terms from DNS answers fails, whatever it is called. The signatures are in single-sources.behaviour.ts.
 
-const MAP = 'docs/single-sources.md';
+const MAP = 'openwiki/handbook/docs/single-sources.md';
 const LIST_FILE = 'test/agent-memory/single-sources.behaviour.ts';
 const files = DIRS.flatMap(d => sources(join(ROOT, d))).map(p => ({ path: relative(ROOT, p).split('\\').join('/'), text: stripComments(readFileSync(p, 'utf8')) }));
 

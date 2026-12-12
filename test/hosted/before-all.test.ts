@@ -136,7 +136,7 @@ describe('7. owner to all', () => {
     expect(reportIntakePreflightItems(env({ OWNER_EMAIL: 'o@x.example' }))[0]?.message).toMatch(/^HOSTED_CONNECT_REPORTS is "owner"/);
   });
   it('docs/hosted.md has the checklist', () => {
-    const doc = readFileSync(join(__dirname, '../../docs/hosted.md'), 'utf8');
+    const doc = readFileSync(join(__dirname, '../../openwiki/handbook/docs/hosted.md'), 'utf8');
     expect(doc).toContain('### Going from owner to all');
     expect(doc).toMatch(/One real routed header inspected/);
   });

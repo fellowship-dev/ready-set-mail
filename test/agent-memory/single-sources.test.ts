@@ -7,7 +7,7 @@ import { DIRS, ROOT, isProduction, sources, stripComments } from './single-sourc
 // "There is exactly one of these" (docs/single-sources.md), enforced. The lists and the escape hatch are in
 // test/agent-memory/single-sources.lists.ts; this file scans the code and explains every failure.
 
-const MAP = 'docs/single-sources.md';
+const MAP = 'openwiki/handbook/docs/single-sources.md';
 
 const files = DIRS.flatMap(d => sources(join(ROOT, d))).map(p => ({ path: relative(ROOT, p).split('\\').join('/'), text: stripComments(readFileSync(p, 'utf8')) }));
 

@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
+      - name: Check generated documentation copies
+        run: npm run docs:sync -- --check
       - run: npm ci
       - run: npm test -- --run
       - run: npm run typecheck

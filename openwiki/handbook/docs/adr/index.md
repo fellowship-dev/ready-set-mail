@@ -1,0 +1,28 @@
+# Files
+
+- [Hosted sign-in is a password plus a 6-digit emailed code, limited by daily caps](0001-sign-in-password-and-emailed-code.md) - Ready Set Mail handbook.
+- [A domain in an active zone of a connected Cloudflare account is owned by that fact](0002-cloudflare-zone-proves-ownership.md) - Ready Set Mail handbook.
+- [Connecting Cloudflare imports every proven zone and writes nothing to the importer's DNS](0003-cloudflare-import-adds-all-active-zones-and-writes-nothing.md) - Ready Set Mail handbook.
+- [A domain's own DNS records change only when a person asks](0004-dns-writes-need-an-explicit-apply.md) - Ready Set Mail handbook.
+- [A workspace can hold several Cloudflare connections, shown by account](0005-several-cloudflare-accounts-per-workspace.md) - Ready Set Mail handbook.
+- [Hosted customers publish one shared report address, routed by the domain inside the report](0006-one-shared-hosted-report-address.md) - Ready Set Mail handbook.
+- [Billing: one Stripe customer and card per workspace, Stripe-hosted pages only, Stripe decides paid](0007-billing-one-card-per-workspace-stripe-hosted.md) - Ready Set Mail handbook.
+- [Hosted product analytics, when enabled, are sent server-side from the Worker to PostHog; off by default](0008-hosted-product-analytics-server-side-off-by-default.md) - Ready Set Mail handbook.
+- [Emails carry no remote images of ours](0009-emails-carry-no-remote-images.md) - Ready Set Mail handbook.
+- [A filled brand-blue surface means "press this" or "you are here"](0010-filled-brand-blue-means-action.md) - Ready Set Mail handbook.
+- [Reviews of the hosted service judge what can happen with today's customers](0011-reviews-judge-todays-customers.md) - Ready Set Mail handbook.
+- [Map the flow to its value moment before designing or changing screens](0012-map-flows-to-value-before-screens.md) - Ready Set Mail handbook.
+- [Fix one domain ($149) ends at DMARC monitoring with reports, not at reject](0013-fix-one-domain-is-c1-without-reject.md) - Ready Set Mail handbook.
+- [An agency's Cloudflare connection imports only the zone of the client being set up](0014-agency-connection-imports-only-the-client-zone.md) - Ready Set Mail handbook.
+- [One function writes our report address into a DMARC record](0020-one-function-writes-the-report-address.md) - Ready Set Mail handbook.
+- [MTA-STS writes the customer's own records and is served from a Cloudflare for SaaS policy host](0021-mta-sts-customer-zone-records-and-saas-policy-host.md)
+- [Apps introduce themselves by a published document, or by a registration that is vetted, counted and audited](0022-apps-introduce-themselves-by-document-or-by-vetted-registration.md)
+- [A subdomain is part of its domain, never a sibling; a domain with all its subdomains counts as one domain](0023-a-subdomain-is-part-of-its-domain.md) - Ready Set Mail handbook.
+- [A person removed from, leaving, or left by a deleted workspace keeps their account](0024-removed-or-leaving-keeps-the-account.md) - Ready Set Mail handbook.
+- [Remove the leads follow-up sequence](0025-remove-the-leads-follow-up-sequence.md) - Ready Set Mail handbook.
+- [SPF flattening has one refresh engine, and it resolves the stored original](0026-one-spf-flattening-refresh-engine.md) - Ready Set Mail handbook.
+- [SPF flattening is an add-on, per domain; its price is open](0027-spf-flattening-is-an-add-on-per-domain-price-open.md) - Ready Set Mail handbook.
+- [A refresh never removes an authorised address on its first sighting; a removal waits four hours](0028-a-refresh-never-removes-an-address-on-first-sighting.md) - Ready Set Mail handbook.
+- [After an edit made outside the app, the owner chooses: use it as the new original, or discard it](0029-the-owner-may-adopt-an-outside-edit-as-the-new-original.md) - Ready Set Mail handbook.
+- [Open decisions](OPEN.md) - Ready Set Mail handbook.
+- [Decisions](README.md) - Ready Set Mail handbook.

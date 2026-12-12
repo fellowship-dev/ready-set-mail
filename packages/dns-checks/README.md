@@ -1,3 +1,5 @@
+<!-- Generated from openwiki/handbook/packages/dns-checks/README.md. Edit that page and run npm run docs:sync. -->
+
 # @ready-set-mail/dns-checks
 
 Pure, runtime-agnostic email-authentication DNS checks: **SPF, DKIM, DMARC, MTA-STS, BIMI**,
