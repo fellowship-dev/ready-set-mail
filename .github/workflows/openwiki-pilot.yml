@@ -1,0 +1,49 @@
+name: Ready Set Mail OpenWiki documentation pilot
+on:
+  push:
+    branches: [codex/openwiki-docs-pilot]
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENWIKI_TELEMETRY_DISABLED: "1"
+      LANGSMITH_TRACING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - run: npm install --global openwiki@0.9.0
+      - name: Generate and exercise the cutover from public source
+        run: |
+          git clone --quiet --no-local . "$RUNNER_TEMP/rsm-source"
+          git -C "$RUNNER_TEMP/rsm-source" checkout --quiet --detach 880d9f93d1ae17962cd08e9beb5cf41c57738e11
+          test -z "$(git -C "$RUNNER_TEMP/rsm-source" status --porcelain)"
+          OPENWIKI_CONFIG_DIR="$RUNNER_TEMP/openwiki-config" python3 .github/openwiki-pilot/generate.py "$RUNNER_TEMP/rsm-source" "$RUNNER_TEMP/openwiki-pilot"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+      - name: Run repository CI against the converted checkout
+        working-directory: ${{ runner.temp }}/rsm-source
+        run: |
+          npm ci
+          npm test -- --run
+          npm run typecheck
+          npm run test:ui
+          npm run test:web
+          npm run build:dashboard
+          bash scripts/check-flows.sh HEAD
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ready-set-mail-openwiki-pilot
+          path: ${{ runner.temp }}/openwiki-pilot
+          include-hidden-files: true
+          if-no-files-found: error

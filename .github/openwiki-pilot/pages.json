@@ -1,0 +1,23 @@
+[
+  {
+    "plan": {
+      "path": "/openwiki/quickstart.md",
+      "title": "Ready Set Mail for contributors and agents",
+      "purpose": "Explain public installation discovery, authorization, and where to find the development and user guides.",
+      "seedPaths": ["src/llms-txt.ts", "src/mcp/discovery.ts"]
+    },
+    "body": "quickstart.md",
+    "claims": [
+      {
+        "statement": "The /llms.txt response advertises the installation's MCP endpoint when an HTTPS origin is configured, and describes browser approval of domains, actions and expiry.",
+        "evidence": [
+          {"resource": "repo://src/llms-txt.ts#L14-L40"},
+          {"resource": "repo://src/mcp/discovery.ts#L1-L11"}
+        ]
+      }
+    ],
+    "query": "Discover and authorize an MCP client from the installation llms.txt",
+    "section": "discover-and-authorize-an-mcp-client",
+    "evidence": "src/llms-txt.ts"
+  }
+]
