@@ -156,6 +156,8 @@ components:
     padding: "8px 16px"
 ---
 
+<!-- Generated from openwiki/handbook/DESIGN.md. Edit that page and run npm run docs:sync. -->
+
 # Design System: Ready Set Mail Dashboard
 
 ## Overview

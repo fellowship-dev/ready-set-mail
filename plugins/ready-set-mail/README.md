@@ -1,3 +1,5 @@
+<!-- Generated from openwiki/handbook/plugins/ready-set-mail/README.md. Edit that page and run npm run docs:sync. -->
+
 # Ready Set Mail agent plugin
 
 Configure this source package for an installation before installing it. The source contains skills and no default server connection: self-hosted installations use their own issuer; hosted users use the endpoint shown in their hosted account. A website URL alone does not establish a working MCP endpoint.

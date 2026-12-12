@@ -1,3 +1,5 @@
+<!-- Generated from openwiki/handbook/PRODUCT.md. Edit that page and run npm run docs:sync. -->
+
 # Product
 
 <!-- impeccable:product-schema 1 -->

@@ -6,6 +6,8 @@
 - [Quality Score — ready-set-mail](QUALITY_SCORE.md) - Ready Set Mail handbook.
 - [Ready Set Mail](README.md) - Ready Set Mail handbook.
 
+- [Maintain the public documentation](maintenance.md) - Edit pages, synchronize shipped guides and refresh source evidence.
+
 # Directories
 
 - [docs](docs/)

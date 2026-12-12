@@ -46,4 +46,4 @@ Cloudflare Worker (`src/`), dashboard (`web/`), shared packages (`packages/ui`, 
 
 ## Public documentation
 
-Start with the [Ready Set Mail wiki](openwiki/index.md).
+Start with the [Ready Set Mail wiki](openwiki/index.md). Edit its handbook pages and follow the [maintenance guide](openwiki/handbook/maintenance.md) when documentation changes.

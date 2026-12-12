@@ -1,3 +1,5 @@
+<!-- Generated from openwiki/handbook/plugins/ready-set-mail/SETUP.md. Edit that page and run npm run docs:sync. -->
+
 # Connect to your installation
 
 1. Obtain your own installation's HTTPS `/mcp` endpoint from Ready Set Mail Settings. A self-hoster needs no Fellowship account. An operator first completes installer-proven owner setup in the browser; never send installer proof or a password through an agent.

@@ -1,3 +1,5 @@
+<!-- Generated from openwiki/handbook/packages/db/SCHEMA.md. Edit that page and run npm run docs:sync. -->
+
 # Ready Set Mail database schema
 
 `src/schema.ts` is the source of truth; `/migrations/*.sql` is what `wrangler d1 migrations apply` runs, and the drift tests

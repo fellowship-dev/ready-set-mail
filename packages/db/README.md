@@ -1,3 +1,5 @@
+<!-- Generated from openwiki/handbook/packages/db/README.md. Edit that page and run npm run docs:sync. -->
+
 # @ready-set-mail/db
 
 Drizzle ORM schema, migrations and workspace-scoped typed queries for Ready Set Mail on Cloudflare D1.
