@@ -40,10 +40,15 @@ def rewrite_links(text, old, new, routes, root, unresolved):
     return "".join(lines)
 
 
-# These documents travel with packages or are parsed by release tooling.
-PACKAGE_GUIDES = {"packages/db/UPGRADING.md", "plugins/ready-set-mail/SETUP.md"}
+# These copies travel in npm packages or in the installed plugin.
+PACKAGE_GUIDES = {
+    "packages/db/README.md", "packages/db/SCHEMA.md", "packages/db/UPGRADING.md",
+    "packages/dns-checks/README.md", "packages/ui/README.md",
+    "plugins/ready-set-mail/README.md", "plugins/ready-set-mail/SETUP.md",
+}
 ROOT_PAGES = {"README.md", "CONTEXT.md", "PRODUCT.md", "DESIGN.md", "QUALITY_SCORE.md"}
 PREFIXES = ("docs/", "packages/", "plugins/", "tools/")
+WEB_GUIDES = {"web/PARITY.md", "web/public/brand/README.md"}
 TEST_INPUTS = {
     "test/agent-memory/docs-truth.test.ts": ("docs/adr", "docs/adr/", "docs/single-sources.md", "CONTEXT.md"),
     "test/agent-memory/single-sources.test.ts": ("docs/single-sources.md",),
@@ -87,6 +92,9 @@ def bridge(body, old, new):
         if marker:
             marker = marker[1][0]
             fence = None if fence == marker else (fence or marker)
+        anchor_id = re.fullmatch(r'<a (?:id|name)="([\w-]+)"></a>', line) if not fence else None
+        if anchor_id:
+            lines.extend((line, "", f"[Read in the Ready Set Mail wiki]({link}#{anchor_id[1]}).", ""))
         heading = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line) if not fence else None
         if heading:
             depth, title = heading.groups()
@@ -106,7 +114,7 @@ def exercise_cutover(root, output, tool):
     docs = [
         path for path in files
         if path.endswith(".md")
-        and (path in ROOT_PAGES or path.startswith(PREFIXES))
+        and (path in ROOT_PAGES or path in WEB_GUIDES or path.startswith(PREFIXES))
         and not path.endswith("/SKILL.md")
     ]
     routes = {old: wiki_path(old) for old in docs}
@@ -143,7 +151,7 @@ def exercise_cutover(root, output, tool):
         path.write_text(source)
 
     # Keep tracked-file discovery and the flow guard operating on the candidate tree.
-    subprocess.run(["git", "add", "--", "openwiki", "docs", "test", *ROOT_PAGES, "packages", "plugins", "tools"], cwd=root, check=True)
+    subprocess.run(["git", "add", "--", "openwiki", "docs", "test", *ROOT_PAGES, "packages", "plugins", "tools", *WEB_GUIDES], cwd=root, check=True)
     begin = tool("begin", root=str(root), mode="update")
     assert begin["claimIssueCount"] == 0, begin
     run = {"runId": begin["runId"]}
@@ -151,8 +159,20 @@ def exercise_cutover(root, output, tool):
     assert tool("next_page", **run)["status"] == "complete"
     assert tool("finish", **run)["status"] == "complete"
     assert "handbook/" in (root / "openwiki/index.md").read_text()
+
+    page_manifest = json.loads((root / "openwiki/.page-manifest.json").read_text())["pages"]
+    reconstituted = []
     for new, expected in moved.items():
-        assert (root / new).read_text() == expected, new
+        path = root / new
+        if path.read_text() != expected:
+            assert f"/{new}" not in page_manifest, new
+            path.write_text(expected)
+            reconstituted.append(new)
+        assert path.read_text() == expected, new
+
+    for old, anchor in (("README.md", "post-deploy"), ("docs/self-hosting.md", "sign-in-codes"),
+                        ("docs/agent-operations.md", "installer-setup")):
+        assert f"#{anchor})." in (root / old).read_text()
 
     probes = []
     for old, query, section, token in PROBES:
@@ -169,6 +189,7 @@ def exercise_cutover(root, output, tool):
         "routes": routes,
         "public_website_manifest": manifest["public"],
         "package_guides": sorted(PACKAGE_GUIDES),
+        "authored_pages_restored_after_openwiki_update": reconstituted,
         "unresolved_source_links": sorted(unresolved),
         "probes": probes,
     }, indent=2) + "\n")

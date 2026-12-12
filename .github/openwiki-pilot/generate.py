@@ -97,6 +97,18 @@ with subprocess.Popen(
 
         exercise_cutover(root, output, tool)
         shutil.copytree(wiki, output / "full-openwiki")
+
+        source = root / "src/llms-txt.ts"
+        original = source.read_bytes()
+        before = b"A person signs in in the browser"
+        assert original.count(before) == 1
+        try:
+            source.write_bytes(original.replace(before, b"The owner signs in in the browser"))
+            drift = tool("begin", root=str(root), mode="update")
+            assert drift["claimIssuePages"] == ["/openwiki/quickstart.md"], drift
+            (output / "drift.json").write_text(json.dumps(drift, indent=2) + "\n")
+        finally:
+            source.write_bytes(original)
     finally:
         server.stdin.close()
         server.terminate()
