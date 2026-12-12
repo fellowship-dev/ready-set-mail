@@ -46,7 +46,9 @@ PACKAGE_GUIDES = {
     "packages/dns-checks/README.md", "packages/ui/README.md",
     "plugins/ready-set-mail/README.md", "plugins/ready-set-mail/SETUP.md",
 }
-ROOT_PAGES = {"README.md", "CONTEXT.md", "PRODUCT.md", "DESIGN.md", "QUALITY_SCORE.md"}
+# The design and product schema are discovered from the repository root by Impeccable.
+DESIGN_INPUTS = {"DESIGN.md", "PRODUCT.md"}
+ROOT_PAGES = {"README.md", "CONTEXT.md", "QUALITY_SCORE.md", *DESIGN_INPUTS}
 PREFIXES = ("docs/", "packages/", "plugins/", "tools/")
 WEB_GUIDES = {"web/PARITY.md", "web/public/brand/README.md"}
 TEST_INPUTS = {
@@ -77,7 +79,10 @@ def frontmatter(body, title):
         "tags: [ready-set-mail]",
     )
     if body.startswith("---\n"):
-        return "---\n" + "\n".join(fields) + "\n" + body[4:]
+        metadata = body.split("\n---\n", 1)[0]
+        missing = [field for field in fields
+                   if not re.search(r"^" + field.split(":", 1)[0] + ":", metadata, re.M)]
+        return "---\n" + "".join(f"{field}\n" for field in missing) + body[4:]
     return "---\n" + "\n".join(fields) + "\n---\n" + body
 
 
@@ -106,7 +111,29 @@ def bridge(body, old, new):
             lines.extend((line, "", f"[Read in the Ready Set Mail wiki]({target}).", ""))
     if not lines:
         lines.extend((f"[Read in the Ready Set Mail wiki]({link}).", ""))
+    if old == "README.md":
+        lines[2:2] = ["[Explore the Ready Set Mail wiki](openwiki/index.md).", ""]
     return "\n".join(lines)
+
+
+def check_distribution(root, output):
+    """Keep shipped guides readable inside the installed package or plugin."""
+    for package in ("packages/db", "packages/dns-checks", "packages/ui"):
+        packed = subprocess.check_output(
+            ["npm", "pack", "--dry-run", "--json", "--ignore-scripts"], cwd=root / package, text=True,
+        )
+        files = {file["path"] for file in json.loads(packed)[0]["files"]}
+        expected = {path.removeprefix(package + "/") for path in PACKAGE_GUIDES
+                    if path.startswith(package + "/")}
+        assert expected <= files, (package, expected - files)
+
+    plugin_path = output.parent / "rsm-configured-plugin"
+    subprocess.run([
+        "node", "tools/configure-agent-plugin.mjs", "--endpoint", "https://example.invalid/mcp",
+        "--out", str(plugin_path),
+    ], cwd=root, check=True)
+    for filename in ("README.md", "SETUP.md"):
+        assert (plugin_path / filename).read_bytes() == (root / "plugins/ready-set-mail" / filename).read_bytes()
 
 
 def exercise_cutover(root, output, tool):
@@ -128,7 +155,7 @@ def exercise_cutover(root, output, tool):
         rebased = rewrite_links(previous, old, new, routes, root, unresolved)
         moved[new] = frontmatter(rebased, title)
         new_path.write_text(moved[new])
-        if old not in PACKAGE_GUIDES:
+        if old not in PACKAGE_GUIDES | DESIGN_INPUTS:
             (root / old).write_text(bridge(previous, old, new))
 
     manifest_path = root / "docs/public.json"
@@ -150,8 +177,14 @@ def exercise_cutover(root, output, tool):
             assert count, (filename, old)
         path.write_text(source)
 
+    instructions = root / "AGENTS.md"
+    agent_doc = instructions.read_text()
+    for name in ("docs/adr/", *routes):
+        agent_doc = agent_doc.replace(f"`{name}`", f"`{wiki_path(name)}`")
+    instructions.write_text(agent_doc)
+
     # Keep tracked-file discovery and the flow guard operating on the candidate tree.
-    subprocess.run(["git", "add", "--", "openwiki", "docs", "test", *ROOT_PAGES, "packages", "plugins", "tools", *WEB_GUIDES], cwd=root, check=True)
+    subprocess.run(["git", "add", "--", "AGENTS.md", "openwiki", "docs", "test", *ROOT_PAGES, "packages", "plugins", "tools", *WEB_GUIDES], cwd=root, check=True)
     begin = tool("begin", root=str(root), mode="update")
     assert begin["claimIssueCount"] == 0, begin
     run = {"runId": begin["runId"]}
@@ -174,6 +207,8 @@ def exercise_cutover(root, output, tool):
                         ("docs/agent-operations.md", "installer-setup")):
         assert f"#{anchor})." in (root / old).read_text()
 
+    check_distribution(root, output)
+
     probes = []
     for old, query, section, token in PROBES:
         target = routes[old]
@@ -189,6 +224,7 @@ def exercise_cutover(root, output, tool):
         "routes": routes,
         "public_website_manifest": manifest["public"],
         "package_guides": sorted(PACKAGE_GUIDES),
+        "design_tool_inputs": sorted(DESIGN_INPUTS),
         "authored_pages_restored_after_openwiki_update": reconstituted,
         "unresolved_source_links": sorted(unresolved),
         "probes": probes,
