@@ -177,12 +177,6 @@ def exercise_cutover(root, output, tool):
             assert count, (filename, old)
         path.write_text(source)
 
-    instructions = root / "AGENTS.md"
-    agent_doc = instructions.read_text()
-    for name in ("docs/adr/", *routes):
-        agent_doc = agent_doc.replace(f"`{name}`", f"`{wiki_path(name)}`")
-    instructions.write_text(agent_doc)
-
     # Keep tracked-file discovery and the flow guard operating on the candidate tree.
     subprocess.run(["git", "add", "--", "AGENTS.md", "openwiki", "docs", "test", *ROOT_PAGES, "packages", "plugins", "tools", *WEB_GUIDES], cwd=root, check=True)
     begin = tool("begin", root=str(root), mode="update")
@@ -192,16 +186,6 @@ def exercise_cutover(root, output, tool):
     assert tool("next_page", **run)["status"] == "complete"
     assert tool("finish", **run)["status"] == "complete"
     assert "handbook/" in (root / "openwiki/index.md").read_text()
-
-    page_manifest = json.loads((root / "openwiki/.page-manifest.json").read_text())["pages"]
-    reconstituted = []
-    for new, expected in moved.items():
-        path = root / new
-        if path.read_text() != expected:
-            assert f"/{new}" not in page_manifest, new
-            path.write_text(expected)
-            reconstituted.append(new)
-        assert path.read_text() == expected, new
 
     for old, anchor in (("README.md", "post-deploy"), ("docs/self-hosting.md", "sign-in-codes"),
                         ("docs/agent-operations.md", "installer-setup")):
@@ -219,6 +203,25 @@ def exercise_cutover(root, output, tool):
         read = tool("read", root=str(root), page=target, sections=[section])
         assert token in read["sections"][0]["content"], read
         probes.append({"query": query, "page": target, "section": section, "rank": rank})
+    page_manifest = json.loads((root / "openwiki/.page-manifest.json").read_text())["pages"]
+    reconstituted = []
+    for new, expected in moved.items():
+        path = root / new
+        if path.read_text() != expected:
+            assert f"/{new}" not in page_manifest, new
+            path.write_text(expected)
+            reconstituted.append(new)
+        assert path.read_text() == expected, new
+
+    # OpenWiki also injects an instruction block. Keep the repository's own
+    # instruction contract and make its public documentation entry explicit.
+    agent_doc = subprocess.check_output(["git", "show", "HEAD:AGENTS.md"], cwd=root, text=True)
+    for name in ("docs/adr/", *routes):
+        agent_doc = agent_doc.replace(f"`{name}`", f"`{wiki_path(name)}`")
+    agent_doc += "\n## Public documentation\n\nStart with the [Ready Set Mail wiki](openwiki/index.md).\n"
+    (root / "AGENTS.md").write_text(agent_doc)
+    subprocess.run(["git", "add", "--", "AGENTS.md", "openwiki"], cwd=root, check=True)
+
     (output / "cutover.json").write_text(json.dumps({
         "source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
         "routes": routes,
