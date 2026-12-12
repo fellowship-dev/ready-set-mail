@@ -101,7 +101,7 @@ describe('4. a results header with more dkim results than the message has signat
 
 describe('4. docs: going from owner to all', () => {
   it('names the sender\'s view of a thrown handler, the HELO test, the routing rule and the wildcard authorisation record, and the HELO risk', () => {
-    const doc = readFileSync(join(__dirname, '../../docs/hosted.md'), 'utf8');
+    const doc = readFileSync(join(__dirname, '../../openwiki/handbook/docs/hosted.md'), 'utf8');
     const section = doc.slice(doc.indexOf('### Going from owner to all'));
     expect(section).toMatch(/what the sending server sees when the Worker throws/i);
     expect(section).toMatch(/HELO containing `;`/);

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:84a3d1fd8f78d8d6a273891614204ac05c64d9da21c9a0e9375a3eff7d4155c4",
+  "claims": [
+    {
+      "id": "claim_c23c08e4f33b4895a75702b2b53dd8cc",
+      "statement": "The /llms.txt response advertises the installation's MCP endpoint when an HTTPS origin is configured, and describes browser approval of domains, actions and expiry.",
+      "evidence": [
+        {
+          "resource": "repo://src/llms-txt.ts#L14-L40",
+          "version": "repo-lines-v1:sha256:744d1114ed3511ab35372ca5260b25d86100b3bc0c28a40414b2929c26242293:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMzhiNWFkYmRkNmI0MjkzZGJkZTEyNmQwMzM1MTVhMDc1ZTM1ZDk1MTc1ZjkwMDQ5ZmY3ZWFlMzQwY2NmMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5OGE2NDg4NDExMTUwYzZkY2FlYmZmYjA5YTAyMWRkMTVlNzgxYjZiNWQ0MjlhMGU4OWIwNDg0Zjc5ZGY3OWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3MjQ2ZTQ1NmUyZjVkNGZlYzIwYzk3OTdiYzgyYmUyNjZiNTNlNjczYjdkODdlNjg5ZDg0YjhjZjIyYjU1MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkYjQ5YWE3M2ZmZjBmYmVlMjc5YjViYWI2NWU0ZjBiMTUzNzc4MTQ1NzAxZGViNWRjM2UzZDgzMGUyODQzNTgifQ"
+        },
+        {
+          "resource": "repo://src/mcp/discovery.ts#L1-L11",
+          "version": "repo-lines-v1:sha256:2eecef71f7acbcd3075ceb0467ac32fb08e12b55c2484a2b669d29fe25bd9522:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MTY5NWM5ZmM1ZWRjODUxYzIwMjM5Y2M0NjQ0NTRhNzNjMjQwNTAwNmRhZDRkYzQzZjNiNGM2YTAzNDRmMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhOGIxMTQ0OGIyYzIwMjRjMTM5YzE2MjFmYWU0ODQ4ZTExMjhjM2RmYmM0Mzc0NTZjZTE5MTI5N2RiOTZjYWUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T23:16:10.148Z"
+  }
+}

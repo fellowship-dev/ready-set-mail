@@ -553,7 +553,7 @@ describe('npm run setup (fake Cloudflare)', () => {
   });
 
   it('the install docs describe the link without alarm', () => {
-    for (const f of ['README.md', 'docs/self-hosting.md', 'docs/coding-agents.md', 'docs/agent-operations.md']) {
+    for (const f of ['openwiki/handbook/README.md', 'openwiki/handbook/docs/self-hosting.md', 'openwiki/handbook/docs/coding-agents.md', 'openwiki/handbook/docs/agent-operations.md']) {
       expect(readFileSync(f, 'utf8'), f).not.toMatch(/whoever opens|do not share it|first person to open|first becomes the owner/i);
     }
   });
