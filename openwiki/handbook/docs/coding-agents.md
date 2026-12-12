@@ -8,7 +8,7 @@ tags: [ready-set-mail]
 
 Read this when a person asks you to "set up DMARC monitoring for my domain", "check my SPF/DKIM/DMARC", or "self-host this". It says what running Ready Set Mail takes, what it costs the person, and the exact steps. Everything here is true for the code in this repository; where something depends on how an installation is configured, it says so.
 
-**Hosted service:** none. Ready Set Mail runs on the person's own Cloudflare account; follow the self-hosting steps below. Do not send anyone to a sign-up page or invent a URL. If an installation's `/llms.txt` or MCP server instructions name a hosted service URL, that installation's operator configured it.
+**Choose the installation.** For managed monitoring, start at [Ready Set Mail](https://readysetmail.com/). To run it on the person's own Cloudflare account, use the self-hosting steps below. When helping with an existing installation, use its `/llms.txt` or MCP server instructions for that installation's endpoint and any operator-configured hosted service URL.
 
 ## What self-hosting costs the person
 

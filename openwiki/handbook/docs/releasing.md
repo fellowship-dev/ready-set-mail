@@ -85,27 +85,25 @@ Run from a checkout of `main`, with `gh` signed in to an account that can push t
 
    `--strict` refuses an undated section. From this moment installations on an older version see the update notice
    (within the update check's cache window of a few hours).
-6. **Website.** Trigger the website's deploy hook (see below) and check that the changelog page shows the release.
+6. **Website.** Advance the website's docs source pin (see below) and check that the changelog page shows the release.
 7. **Check one installation.** `curl -s https://<instance>/api/version` on an installation of the previous version shows
    `"status":"newer"` and `"latest":"X.Y.Z"` once its cache expires.
 
 ## Website
 
-The website (`fellowship-dev/ready-set-mail-website`, Next.js on Vercel) renders the changelog and the public docs from
-**this repository at a release tag**, without copying them. Proposed mechanism (built in the website repository):
+The website renders the public handbook and changelog from a reviewed, immutable
+app revision. Advance the website's source pin to a public app commit after
+the corresponding documentation lands. This can accompany an app release or
+ship on its own when only the docs changed.
 
-- At build time the website resolves the tag to render: an environment variable `RSM_RELEASE_TAG` when set, otherwise the
-  latest published release (`GET https://api.github.com/repos/fellowship-dev/ready-set-mail/releases/latest`, with a
-  token to avoid the anonymous rate limit). Never `main`: the site then always matches released code.
-- It fetches [`docs/public.json`](../../../docs/public.json) from that tag
-  (`https://raw.githubusercontent.com/fellowship-dev/ready-set-mail/<tag>/docs/public.json`), then each `public` entry's
-  `path` from the same tag, renders the Markdown at `/docs/<slug>` (only the named heading's section when `section` is
-  set), and fails the build when a listed file is missing. Paths under `internal`, and anything not listed, are never
-  fetched or rendered.
-- Relative links between published docs become site links; a link to any other file becomes a GitHub link at the same
-  tag (`https://github.com/fellowship-dev/ready-set-mail/blob/<tag>/<path>`).
-- A Vercel deploy hook rebuilds the site. Until a workflow calls it on `release: published` (a GitHub Actions job in this
-  repository with the hook URL as a secret), step 6 calls it by hand: `curl -fsS -X POST "$RSM_WEBSITE_DEPLOY_HOOK"`.
+- The website fetches [the docs manifest](../../../docs/public.json) at the pinned
+  revision. It renders only entries in `public` at `/docs/<slug>`. A named section
+  limits the rendered page to that heading and its contents.
+- The website uses the same app revision for the Markdown body and GitHub source
+  links. Keep stable slugs and heading anchors when changing published guides.
+- On the website preview, open the docs listing and the changed pages. After the
+  website deploy, verify those routes and that the changelog shows the intended
+  release.
 
 What is public: `docs/public.json` decides. Add a new user-facing doc to `public` and an operator-only one to `internal`
 in the pull request that adds it.
